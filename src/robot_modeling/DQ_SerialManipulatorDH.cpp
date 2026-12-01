@@ -105,6 +105,21 @@ DQ DQ_SerialManipulatorDH::_dh2dq(const double &q, const int &ith) const
 }
 
 /**
+ * @brief This protected method computes the unit dual quaternion for a given link's standard DH parameters.
+ *        It overrides DQ_SerialManipulator::_get_link2dq() by calling _dh2dq().
+ * @param q The joint value.
+ * @param ith The link number.
+ * @returns The unit dual quaternion that corresponds to the ith link's standard DH parameters.
+ *
+ *              Example: DQ x = _get_link2dq(q, ith);
+ *
+ */
+DQ DQ_SerialManipulatorDH::_get_link2dq(const double &q, const int &ith) const
+{
+    return _dh2dq(q, ith);
+}
+
+/**
  * @brief DQ_SerialManipulatorDH::get_parameters returns a vector containing the DH parameters.
  * @param parameter_type Parameter type, which which corresponds to THETA, D, A, or ALPHA.
  * @return A vector containing the desired DH parameters.
