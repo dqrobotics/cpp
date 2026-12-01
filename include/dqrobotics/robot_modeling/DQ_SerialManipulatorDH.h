@@ -54,7 +54,7 @@ protected:
      * @param ith Link index.
      * @return The dual quaternion term associated with the ith joint under the standard DH convention.
      */
-    DQ _get_w(const int& ith) const;
+    DQ _get_w(const int& ith) const override; //Override from DQ_SerialManipulator
     /**
      * @brief Converts the ith standard DH link transform into a dual quaternion.
      *
@@ -63,6 +63,14 @@ protected:
      * @return The dual quaternion representing the ith link transform.
      */
     DQ _dh2dq(const double& q, const int& ith) const;
+    /**
+     * @brief Computes the unit dual quaternion that corresponds to the ith link's standard DH parameters.
+     *
+     * @param q Joint value associated with the ith joint.
+     * @param ith Link index.
+     * @return The unit dual quaternion that corresponds to the ith link's standard DH parameters.
+     */
+    DQ _get_link2dq(const double& q, const int& ith) const override; //Override from DQ_SerialManipulator
 public:
     /**
      * @brief Returns one row of the stored DH matrix.
