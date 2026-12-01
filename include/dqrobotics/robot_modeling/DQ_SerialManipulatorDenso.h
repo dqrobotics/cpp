@@ -54,6 +54,22 @@ protected:
      * @return The dual quaternion representing the ith link transform.
      */
     DQ _denso2dh(const double& q, const int& ith) const;
+    /**
+     * @brief Computes the unit dual quaternion that corresponds to the ith link's DENSO parameters.
+     *
+     * @param q Joint value associated with the ith joint.
+     * @param ith Link index.
+     * @return The unit dual quaternion that corresponds to the ith link's DENSO parameters.
+     */
+    DQ _get_link2dq(const double& q, const int& ith) const override; //Override from DQ_SerialManipulator
+    /**
+     * @brief Returns the dual quaternion term used in the pose-Jacobian derivative recursion.
+     *
+     * @param ith Link index.
+     * @return The dual quaternion term associated with the ith joint. Since only revolute
+     *         joints are supported, it is always k_.
+     */
+    DQ _get_w(const int& ith) const override; //Override from DQ_SerialManipulator
 public:
     /**
      * @brief Returns the joint types supported by the DENSO implementation.
