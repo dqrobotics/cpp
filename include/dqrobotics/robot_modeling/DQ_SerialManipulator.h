@@ -67,6 +67,35 @@ protected:
      * @throws std::runtime_error If at least one stored joint type is not supported.
      */
     void _check_joint_types() const;
+    /**
+     * @brief Computes the unit dual quaternion that corresponds to a given link's parameters.
+     *
+     * This is a pure virtual interface contract and must be implemented by subclasses.
+     *
+     * @note See Eq. (2.34) of Adorno, B. V. (2011). Two-arm Manipulation: From Manipulators
+     * to Enhanced Human-Robot Collaboration [Contribution à la manipulation à deux bras :
+     * des manipulateurs à la collaboration homme-robot].
+     * https://tel.archives-ouvertes.fr/tel-00641678/
+     *
+     * @param q Joint value associated with the ith joint.
+     * @param ith Link index.
+     * @return The unit dual quaternion that corresponds to the ith link's parameters.
+     */
+    virtual DQ _get_link2dq(const double& q, const int& ith) const = 0;
+    /**
+     * @brief Returns the term 'w' related with the time derivative of the unit dual quaternion pose.
+     *
+     * This is a pure virtual interface contract and must be implemented by subclasses.
+     *
+     * @note See Eq. (2.32) of Adorno, B. V. (2011). Two-arm Manipulation: From Manipulators
+     * to Enhanced Human-Robot Collaboration [Contribution à la manipulation à deux bras :
+     * des manipulateurs à la collaboration homme-robot].
+     * https://tel.archives-ouvertes.fr/tel-00641678/
+     *
+     * @param ith Link index.
+     * @return The term 'w' associated with the ith joint.
+     */
+    virtual DQ _get_w(const int& ith) const = 0;
 public:
     /**
      * @brief Returns the current end-effector rigid transformation.
