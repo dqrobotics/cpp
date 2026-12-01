@@ -83,9 +83,8 @@ DQ DQ_SerialManipulatorDenso::_get_link2dq(const double &q, const int &ith) cons
  *              Example: DQ w = _get_w(ith);
  *
  */
-DQ DQ_SerialManipulatorDenso::_get_w(const int &ith) const
+DQ DQ_SerialManipulatorDenso::_get_w([[maybe_unused]] const int &ith) const
 {
-    (void)ith;
     return k_;
 }
 
