@@ -24,6 +24,7 @@ Contributors:
 3. Juan Jose Quiroz Omana (juanjose.quirozomana@manchester.ac.uk)
     - Added the joint_types member, and the following methods:
       _check_joint_types(), and {set,get}_joint_{type, types}.
+    - Added the pure virtual methods _get_link2dq() and _get_w().
 */
 
 #include <dqrobotics/robot_modeling/DQ_Kinematics.h>
@@ -42,11 +43,12 @@ namespace DQ_robotics
  * while this class applies the reference frame and optional end-effector
  * rigid transformation.
  *
- * @note The raw_* methods with = 0 are pure virtual and must be implemented
- * by subclasses. The overloads without an explicit link index are concrete
- * wrappers that default to the last link.
+ * @note The raw_* methods with = 0, get_supported_joint_types(), and the
+ * protected methods _get_link2dq() and _get_w() are pure virtual and must be
+ * implemented by subclasses. The overloads without an explicit link index are
+ * concrete wrappers that default to the last link.
  *
- * @see DQ_Kinematics, DQ_SerialManipulatorDH, DQ_SerialManipulatorMDH
+ * @see DQ_Kinematics, DQ_SerialManipulatorDH, DQ_SerialManipulatorMDH, DQ_SerialManipulatorDenso
  */
 class DQ_SerialManipulator: public DQ_Kinematics
 {
