@@ -57,6 +57,38 @@ DQ DQ_SerialManipulatorDenso::_denso2dh(const double &q, const int &ith) const
 }
 
 /**
+ * @brief This protected method computes the unit dual quaternion for a given link's DENSO parameters.
+ *        It overrides DQ_SerialManipulator::_get_link2dq() by calling _denso2dh().
+ * @param q The joint value.
+ * @param ith The link number.
+ * @returns The unit dual quaternion that corresponds to the ith link's DENSO parameters.
+ *
+ *              Example: DQ x = _get_link2dq(q, ith);
+ *
+ */
+DQ DQ_SerialManipulatorDenso::_get_link2dq(const double &q, const int &ith) const
+{
+    return _denso2dh(q, ith);
+}
+
+/**
+ * @brief This protected method returns the dual quaternion related with the time derivative of the
+ *        unit dual quaternion pose. Since DQ_SerialManipulatorDenso only supports revolute joints,
+ *        it always returns k_, which is the same term used in raw_pose_jacobian() and
+ *        raw_pose_jacobian_derivative().
+ * @param ith The link number.
+ * @returns The dual quaternion related with the time derivative of the unit dual quaternion pose.
+ *
+ *              Example: DQ w = _get_w(ith);
+ *
+ */
+DQ DQ_SerialManipulatorDenso::_get_w(const int &ith) const
+{
+    (void)ith;
+    return k_;
+}
+
+/**
  * @brief DQ_SerialManipulatorDenso::get_supported_joint_types gets the supported joint types.
  * @return A vector containing the supported joint types.
  */
@@ -120,7 +152,7 @@ MatrixXd DQ_SerialManipulatorDenso::raw_pose_jacobian(const VectorXd &q_vec, con
 
     for(int i=0;i<to_ith_link+1;i++)
     {
-        const DQ w = k_;
+        const DQ w = k_; // TODO: use _get_w(i), as in DQ_SerialManipulatorDH/MDH.
         const DQ z = 0.5*Ad(x,w);
         x = x*_denso2dh(q_vec(i),i);
         const DQ j = z * x_effector;
@@ -154,7 +186,7 @@ MatrixXd DQ_SerialManipulatorDenso::raw_pose_jacobian_derivative(const VectorXd 
 
     for(int i=0;i<n;i++)
     {
-        const DQ w = k_;
+        const DQ w = k_; // TODO: use _get_w(i), as in DQ_SerialManipulatorDH/MDH.
         const DQ z = 0.5*x*w*conj(x);
 
         VectorXd vec_zdot;
