@@ -23,6 +23,7 @@ Contributors:
 2. Juan Jose Quiroz Omana (juanjose.quirozomana@manchester.ac.uk)
     - Added methods to get and set the DH parameters.
     - Added the get_supported_joint_types() method.
+    - Added the _get_link2dq() method.
 */
 
 #include <dqrobotics/robot_modeling/DQ_SerialManipulatorMDH.h>

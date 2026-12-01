@@ -24,6 +24,7 @@ Contributors:
 
 2. Juan Jose Quiroz Omana (juanjose.quirozomana@manchester.ac.uk)
     - Added the get_supported_joint_types() method.
+    - Added the _get_link2dq() and _get_w() methods.
 */
 
 #include <dqrobotics/robot_modeling/DQ_SerialManipulator.h>
