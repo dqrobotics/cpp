@@ -25,6 +25,7 @@ Contributors:
     - Added the joint_types member, and the following methods:
       _check_joint_types(), and {set,get}_joint_{type, types}.
     - Added the pure virtual methods _get_link2dq() and _get_w().
+    - Added the get_link_transformation() method.
 */
 
 #include <dqrobotics/robot_modeling/DQ_Kinematics.h>
@@ -184,6 +185,20 @@ public:
      * @throws std::runtime_error If at least one joint type is invalid or not supported.
      */
     void  set_joint_types(const VectorXd& joint_types);
+
+    /**
+     * @brief Computes the unit dual quaternion that corresponds to a given link's parameters.
+     *
+     * This method exposes the protected method _get_link2dq(), which is implemented
+     * by subclasses according to their parameterization.
+     *
+     * @param q_vec The vector representing the robot joint configuration.
+     * @param ith Link index.
+     * @return The unit dual quaternion that corresponds to the ith link's parameters,
+     *         evaluated at the ith joint value of @p q_vec.
+     * @throws std::runtime_error If the size of @p q_vec or @p ith is invalid.
+     */
+    DQ get_link_transformation(const VectorXd& q_vec, const int& ith) const;
 
     //Virtual
     /**

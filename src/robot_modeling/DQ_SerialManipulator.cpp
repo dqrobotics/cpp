@@ -24,6 +24,7 @@ Contributors:
 3. Juan Jose Quiroz Omana (juanjose.quirozomana@manchester.ac.uk)
     - Added the joint_types member, and the following methods:
       _check_joint_types(), and {set,get}_joint_{type, types}.
+    - Added the get_link_transformation() method.
 */
 
 #include <dqrobotics/robot_modeling/DQ_SerialManipulator.h>
@@ -194,6 +195,25 @@ void DQ_SerialManipulator::set_joint_types(const VectorXd &joint_types)
     for (int i=0;i<joint_types.size();i++)
         joint_types_.push_back(DQ_JointType(joint_types(i)));
     _check_joint_types();
+}
+
+/**
+ * @brief Computes the unit dual quaternion that corresponds to a given link's parameters.
+ *
+ * This method exposes the protected method _get_link2dq(), which is implemented
+ * by subclasses according to their parameterization.
+ *
+ * @param q_vec The vector representing the robot joint configuration.
+ * @param ith Link index.
+ * @return The unit dual quaternion that corresponds to the ith link's parameters,
+ *         evaluated at the ith joint value of @p q_vec.
+ * @throws std::runtime_error If the size of @p q_vec or @p ith is invalid.
+ */
+DQ DQ_SerialManipulator::get_link_transformation(const VectorXd &q_vec, const int &ith) const
+{
+    _check_q_vec(q_vec);
+    _check_to_ith_link(ith);
+    return _get_link2dq(q_vec(ith), ith);
 }
 
 DQ  DQ_SerialManipulator::raw_fkm(const VectorXd& q_vec) const
