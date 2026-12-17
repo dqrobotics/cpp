@@ -206,11 +206,13 @@ std::tuple<DQ, DQ> DQ_Geometry::closest_points_between_lines(const DQ &line1, co
     if(!is_line(line2))
         throw std::runtime_error("DQ_Geometry::closest_points_between_lines::Input line_2 must be a line.");
 
-    const DQ& m1 = D(line1);
-    const DQ& l1 = P(line1);
+    // Drop the real parts allowed by is_line(), which are divided by |l1 x l2| below and can make the
+    // points not pure for nearly parallel lines
+    const DQ m1 = Im(D(line1));
+    const DQ l1 = Im(P(line1));
 
-    const DQ& m2 = D(line2);
-    const DQ& l2 = P(line2);
+    const DQ m2 = Im(D(line2));
+    const DQ l2 = Im(P(line2));
 
     const DQ& p1 = (cross(-1.0*m1,cross(l2,cross(l1,l2))) + dot(m2,cross(l1,l2) )*l1 )*std::pow(1./vec4(cross(l1,l2)).norm(),2);
     const DQ& p2 = (cross( m2,cross(l1,cross(l1,l2))) - dot(m1,cross(l1,l2) )*l2 )*std::pow(1./vec4(cross(l1,l2)).norm(),2);
