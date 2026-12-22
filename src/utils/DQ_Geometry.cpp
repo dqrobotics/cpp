@@ -206,13 +206,16 @@ std::tuple<DQ, DQ> DQ_Geometry::closest_points_between_lines(const DQ &line1, co
     if(!is_line(line2))
         throw std::runtime_error("DQ_Geometry::closest_points_between_lines::Input line_2 must be a line.");
 
-    // Drop the real parts allowed by is_line(), which are divided by |l1 x l2| below and can make the
-    // points not pure for nearly parallel lines
-    const DQ m1 = Im(D(line1));
-    const DQ l1 = Im(P(line1));
+    // The real parts allowed by is_line() are divided by |l1 x l2| below, which can make the points not
+    // pure for nearly parallel lines. Drop them only in that case, so other errors are not masked.
+    constexpr double nearly_parallel_threshold = 1e-2;
+    const bool nearly_parallel = vec3(cross(P(line1),P(line2))).norm() < nearly_parallel_threshold;
 
-    const DQ m2 = Im(D(line2));
-    const DQ l2 = Im(P(line2));
+    const DQ m1 = nearly_parallel ? Im(D(line1)) : D(line1);
+    const DQ l1 = nearly_parallel ? Im(P(line1)) : P(line1);
+
+    const DQ m2 = nearly_parallel ? Im(D(line2)) : D(line2);
+    const DQ l2 = nearly_parallel ? Im(P(line2)) : P(line2);
 
     const DQ& p1 = (cross(-1.0*m1,cross(l2,cross(l1,l2))) + dot(m2,cross(l1,l2) )*l1 )*std::pow(1./vec4(cross(l1,l2)).norm(),2);
     const DQ& p2 = (cross( m2,cross(l1,cross(l1,l2))) - dot(m1,cross(l1,l2) )*l2 )*std::pow(1./vec4(cross(l1,l2)).norm(),2);
